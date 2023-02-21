@@ -1,0 +1,27 @@
+## Supported servers ##
+- [rust_hdl](https://github.com/VHDL-LS/rust_hdl.git)
+- [ghdl_language_server](https://github.com/ghdl/ghdl-language-server.git)
+- [vhdl-tool](http://vhdltool.com)
+- [hdl_checker](https://github.com/suoto/hdl_checker)
+
+## Requirements ##
+* Make sure that Language Server binary you are using is in the $PATH:
+  ```shell
+  $ which vhdl_ls
+  /usr/local/bin/vhdl_ls
+  ```
+* Configure `vhdl-ext` to connect to that server:
+  * Interactively:
+    * For `lsp-mode`: <kbd>M-x</kbd> `vhdl-ext-lsp-set-server`<kbd>RET</kbd> `ve-vhdl-ls`
+    * For `eglot`: <kbd>M-x</kbd> `vhdl-ext-eglot-set-server`<kbd>RET</kbd> `ve-vhdl-ls`
+  * Programatically:
+    ```elisp
+    ;; For `lsp-mode':
+    (vhdl-ext-lsp-set-server 've-vhdl-ls)
+    ;; For `eglot':
+    (vhdl-ext-eglot-set-server 've-vhdl-ls)
+    ```
+
+## Configuration ##
+Depending on the Language Server you are using different configuration methods exist, such as YAML, JSON or TOML files placed at the workspace root. To know how to configure each Language Server refer to their respective documentation.
+

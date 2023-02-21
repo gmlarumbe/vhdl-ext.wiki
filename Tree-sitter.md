@@ -23,7 +23,7 @@ Previous script will install `libtree-sitter-vhdl.so` at `$HOME/.emacs.d/tree-si
 Once Tree-sitter has been properly configured for Emacs 29 the following commands should return `t`:
 ```elisp
 (treesit-available-p)
-(treesit-language-available-p 'verilog)
+(treesit-language-available-p 'vhdl)
 ```
 
 And the following snippet could be used as an example configuration to open VHDL files with `vhdl-ts-mode`:

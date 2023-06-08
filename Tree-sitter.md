@@ -19,6 +19,18 @@ $ .github/scripts/install-ts-grammar.sh
 ```
 Previous script will install `libtree-sitter-vhdl.so` at `$HOME/.emacs.d/tree-sitter`.
 
+## Installation ##
+`vhdl-ts-mode` is still not available on MELPA archive.
+
+In case you want to try it or contribute it is needed to download it
+manually or use `straight` with the following recipe:
+
+```elisp
+(use-package vhdl-ext
+  :straight (:host github :repo "gmlarumbe/vhdl-ext"
+             :files (:defaults "snippets" "ts-mode/*.el"))
+```
+
 ## Usage ##
 Once Tree-sitter has been properly configured for Emacs 29 the following commands should return `t`:
 ```elisp
@@ -32,19 +44,10 @@ And the following snippet could be used as an example configuration to open VHDL
   :straight (:host github :repo "gmlarumbe/vhdl-ext")
   :after vhdl-mode
   :demand
-  :mode (("\\.vhd\\'" . vhdl-ts-mode))
+  :mode (("\\.vhd\\'"  . vhdl-ts-mode)
+         ("\\.vhdl\\'" . vhdl-ts-mode))
   :hook ((vhdl-mode . vhdl-ext-mode))
   :config
   (vhdl-ext-mode-setup))
 ```
 
-## Notes ##
-`vhdl-ts-mode` is still not available on MELPA archive.
-
-In case you want to try it or contribute it is needed to download it manually and place it in the same dir as `vhdl-ext.el`, or use `straight` with the following recipe:
-
-```elisp
-(use-package vhdl-ext
-  :straight (:host github :repo "gmlarumbe/vhdl-ext"
-             :files ("vhdl-ext.el" "vhdl-ts-mode.el")))
-```

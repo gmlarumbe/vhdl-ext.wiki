@@ -12,16 +12,19 @@
   ```
 * Configure `vhdl-ext` to connect to that server:
   * Interactively:
-    * For `lsp-mode`: <kbd>M-x</kbd> `vhdl-ext-lsp-set-server`<kbd>RET</kbd> `ve-vhdl-ls`
-    * For `eglot`: <kbd>M-x</kbd> `vhdl-ext-eglot-set-server`<kbd>RET</kbd> `ve-vhdl-ls`
+    * For `lsp-mode`: <kbd>M-x</kbd> `vhdl-ext-lsp-set-server`<kbd>RET</kbd> `ve-rust-hdl`
+    * For `eglot`: <kbd>M-x</kbd> `vhdl-ext-eglot-set-server`<kbd>RET</kbd> `ve-rust-hdl`
   * Programatically:
     ```elisp
     ;; For `lsp-mode':
-    (vhdl-ext-lsp-set-server 've-vhdl-ls)
+    (vhdl-ext-lsp-set-server 've-rust-hdl)
     ;; For `eglot':
-    (vhdl-ext-eglot-set-server 've-vhdl-ls)
+    (vhdl-ext-eglot-set-server 've-rust-hdl)
     ```
 
 ## Configuration ##
-Depending on the Language Server you are using different configuration methods exist, such as YAML, JSON or TOML files placed at the workspace root. To know how to configure each Language Server refer to their respective documentation.
+Depending on the Language Server you are using different configuration
+methods exist, such as YAML, JSON or TOML files placed at the
+workspace root. To know how to configure each Language Server refer to
+their respective documentation.
 

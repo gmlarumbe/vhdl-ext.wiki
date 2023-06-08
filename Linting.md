@@ -52,7 +52,7 @@ file and show the errors of current buffer, if it has any.
 This linter requires no additional config.
 
 Under the hood it runs a server for current project that parses
-all the files found. Client will connect automatically on buffers
+all the found files. Client will connect automatically on buffers
 with `flycheck` enabled to retrieve the list of errors.
 
 

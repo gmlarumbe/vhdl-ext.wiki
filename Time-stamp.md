@@ -1,3 +1,15 @@
+# Configuration
+
+`vhdl-mode` already provides a similar functionality through the customizable variable
+`vhdl-modify-date-on-saving`. Since both features cannot work at the same time it is needed
+to disable one of them. E.g:
+
+``` elisp
+(setq vhdl-modify-date-on-saving nil)
+```
+
+# Time-stamp
+
 Emacs has a built-in package called `time-stamp` that automatically
 updates the modification date of a file upon save.
 

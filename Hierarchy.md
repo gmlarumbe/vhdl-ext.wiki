@@ -134,7 +134,7 @@ for that subblock and not for the top entity of the project.
 
 To force refreshing of the database simply run the command with the prefix arg:
 
-  * <kbd>C-u C-c C-v</kbd> or <kbd>C-u</kbd>`vhdl-ext-hierarchy-current-buffer`<kbd>RET</kbd>
+  * <kbd>C-u C-c C-v</kbd> or <kbd>C-u</kbd> `vhdl-ext-hierarchy-current-buffer` <kbd>RET</kbd>
 
 
 # Frontends

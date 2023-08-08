@@ -51,8 +51,8 @@ Example usage:
 
 - Second, analyze the hierarchy of your project visiting top file entity buffer and running one of these two commands:
 
-   * `M-x vhdl-ext-workspace-hierarchy-builtin-parse RET`
-   * `M-x vhdl-ext-workspace-hierarchy-builtin-parse-async RET`
+   * `M-x vhdl-ext-hierarchy-builtin-parse RET`
+   * `M-x vhdl-ext-hierarchy-builtin-parse-async RET`
 
 - And finally extract it by running:
 
@@ -61,7 +61,7 @@ Example usage:
 # Backends
 
 ## Builtin
-Uses internal Emacs lisp VHDL parser to generate a database of current project modules to extract the hierarchy.
+Uses internal Emacs Lisp VHDL parser to generate a database of current project entities to extract the hierarchy.
 This is the default backend unless `ghdl` binary is in the $PATH.
 
 To configure it explicitly:
@@ -72,8 +72,8 @@ To configure it explicitly:
 
 It is also needed to set the variable `vhdl-project-alist` for file parsing and analyze project entities through one of these methods:
 
-   * `M-x vhdl-ext-workspace-hierarchy-builtin-parse RET`
-   * `M-x vhdl-ext-workspace-hierarchy-builtin-parse-async RET`
+   * `M-x vhdl-ext-hierarchy-builtin-parse RET`
+   * `M-x vhdl-ext-hierarchy-builtin-parse-async RET`
 
 A hierarchy database will be created and cached so that it is kept for future sessions.
 
@@ -128,13 +128,13 @@ Once it has been analyzed, hierarchy data will be cached and can be further
 used to instantly retrieve the hierarchy for entities down in the hierarchy.
 
 For example, if you run `vhdl-ext-hierarchy-current-buffer` on the top entity
-you will be able to get the hierarchy for any of the entities in the project.
+you will be able to get the hierarchy of any of the entities in the project.
 However, if you run the command for a subblock, the database will hold data
 for that subblock and not for the top entity of the project.
 
-To force refreshing of the hierarchy simply run the command with the prefix arg:
+To force refreshing of the database simply run the command with the prefix arg:
 
-  * <kbd>C-u</kbd> `vhdl-ext-hierarchy-current-buffer`
+  * <kbd>C-u C-c C-v</kbd> or <kbd>C-u</kbd>`vhdl-ext-hierarchy-current-buffer`<kbd>RET</kbd>
 
 
 # Frontends

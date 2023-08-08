@@ -91,11 +91,17 @@ It can be used to elaborate the design and extract the hierarchy.
 
 ### Installation:
 
+Since a recent version of GHDL is needed (at least 3.0), it is
+recommended to download a precompiled image or installing from
+sources: https://github.com/ghdl/ghdl#getting-ghdl
+
+Using package managers is another alternative, but beware that these
+might provide older versions that could not work properly.
+
    * For Ubuntu/Debian:
    ```shell
    sudo apt-get install ghdl
    ```
-   * Others: https://github.com/ghdl/ghdl#getting-ghdl
 
 ### Pros and cons:
 

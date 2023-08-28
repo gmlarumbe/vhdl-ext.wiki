@@ -2,8 +2,8 @@
 
 First make sure that `hierarchy` has been included in `vhdl-ext-feature-list` before running `vhdl-ext-mode-setup`.
 
-`vhdl-ext` supports two different backends to extract the hierarchy
-(`builtin` and `ghdl`) and two different frontends to display it
+`vhdl-ext` supports three different backends to extract the hierarchy
+(`builtin`, `tree-sitter` and `ghdl`) and two different frontends to display it
 (`hierarchy.el` and `outshine`).
 
 By default the `builtin` backend with the `hierarchy.el` frontend will be chosen.
@@ -83,6 +83,21 @@ A hierarchy database will be created and cached so that it is kept for future se
 - Cons:
   - Slower for large projects
   - Does not perform elaboration (e.g will not expand generate blocks)
+
+
+## Tree-sitter
+Uses Tree-sitter parser to generate a database of current project in `vhdl-project-alist` to extract the hierarchy.
+
+- Pros:
+  - Much faster than `builtin`
+
+- Cons:
+  - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/vhdl-ext/wiki/Tree-sitter)
+  - Does not perform elaboration (e.g will not expand generate blocks)
+
+``` elisp
+(setq vhdl-ext-hierarchy-backend 'tree-sitter)
+```
 
 
 ## GHDL

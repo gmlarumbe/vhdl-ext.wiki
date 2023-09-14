@@ -4,7 +4,7 @@ First make sure that `compilation` has been included in `vhdl-ext-feature-list` 
 
 ## vhdl-ext-compile-ghdl-project
 
-This function uses the contents of `vhdl-project-alist` to perform compilation of current project:
+This function uses the contents of `vhdl-project-alist` to run a compilation of current project:
  - File list: must be ordered since it is how GHDL analysis expects it
  - Workdir: directory where work library will be compiled
 

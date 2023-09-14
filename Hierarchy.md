@@ -51,8 +51,8 @@ Example usage:
 
 - Second, analyze the hierarchy of your project visiting top file entity buffer and running one of these two commands:
 
-   * `M-x vhdl-ext-hierarchy-builtin-parse RET`
-   * `M-x vhdl-ext-hierarchy-builtin-parse-async RET`
+   * `M-x vhdl-ext-hierarchy-parse RET`
+   * `M-x vhdl-ext-hierarchy-parse-async RET`
 
 - And finally extract it by running:
 
@@ -70,10 +70,11 @@ To configure it explicitly:
 (setq vhdl-ext-hierarchy-backend 'builtin)
 ```
 
-It is also needed to set the variable `vhdl-project-alist` for file parsing and analyze project entities through one of these methods:
+It is also needed to set the variable `vhdl-project-alist` for file
+parsing and analyze project entities through one of these methods:
 
-   * `M-x vhdl-ext-hierarchy-builtin-parse RET`
-   * `M-x vhdl-ext-hierarchy-builtin-parse-async RET`
+   * `M-x vhdl-ext-hierarchy-parse RET`
+   * `M-x vhdl-ext-hierarchy-parse-async RET`
 
 A hierarchy database will be created and cached so that it is kept for future sessions.
 
@@ -92,7 +93,7 @@ Uses Tree-sitter parser to generate a database of current project in `vhdl-proje
   - Much faster than `builtin`
 
 - Cons:
-  - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/vhdl-ext/wiki/Tree-sitter)
+  - Requires [setting up `tree-sitter`](https://github.com/gmlarumbe/vhdl-ts-mode)
   - Does not perform elaboration (e.g will not expand generate blocks)
 
 ``` elisp
@@ -106,16 +107,17 @@ It can be used to elaborate the design and extract the hierarchy.
 
 ### Installation:
 
-Since a recent version of GHDL is needed (at least 3.0), it is
-recommended to download a precompiled image or installing from
-sources: https://github.com/ghdl/ghdl#getting-ghdl
+**GHDL 4.0.0 or higher is required**. It is recommended to
+download a precompiled image or installing from sources:
+https://github.com/ghdl/ghdl#getting-ghdl
 
-Using package managers is another alternative, but beware that these
-might provide older versions that could not work properly.
+Using package managers is another alternative but beware that these
+might provide older versions that will not work.
 
    * For Ubuntu/Debian:
    ```shell
    sudo apt-get install ghdl
+   ghdl --version
    ```
 
 ### Pros and cons:

@@ -4,7 +4,7 @@
 
 List of required binaries:
 - Definitions and references navigation: `global`, `gtags`, `universal-ctags`, `python`, `pygments`
-- Jump to parent module: `ag`, `ripgrep`
+- Jump to parent entity: `ag`, `ripgrep`
 - Linting: `ghdl`
 - LSP: `vhdl_ls`, `ghdl-ls`, `vhdl-tool`, `hdl_checker`
 
@@ -20,8 +20,8 @@ If you want more information about these packages to change customization or ext
 
 * [eglot](https://github.com/joaotavora/eglot): language server protocol client, bundled with Emacs 29
 * [lsp-mode](https://github.com/emacs-lsp/lsp-mode): language server protocol client
-* [ag](https://github.com/Wilfred/ag.el.git): frontend for the silversearcher, used to find parent module
-* [ripgrep](https://github.com/nlamirault/ripgrep.el.git): frontend for ripgrep, used to find parent module
+* [ag](https://github.com/Wilfred/ag.el.git): frontend for the silversearcher, used to find parent entity
+* [ripgrep](https://github.com/nlamirault/ripgrep.el.git): frontend for ripgrep, used to find parent entity
 * [hydra](https://github.com/abo-abo/hydra.git): tie related commands into a family of short bindings with a common prefix, used for templates
 * [flycheck](https://www.flycheck.org/en/latest/): syntax checker for linters
 

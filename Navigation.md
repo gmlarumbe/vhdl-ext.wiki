@@ -9,6 +9,7 @@ If point is inside an entity instantiation, it is possible to navigate to its de
   * <kbd>C-c M-?</kbd> `vhdl-ext-jump-to-entity-at-point-ref`
 
 This functionality requires setting up a backend for `xref` and add it to `xref-backend-functions`. This can be done in two ways:
+* Configuring builtin `xref` backend (see [link](https://github.com/gmlarumbe/vhdl-ext/wiki/Xref))
 * Configuring LSP (see [link](https://github.com/gmlarumbe/vhdl-ext/wiki/Language-Server-Protocol))
 * Configuring global and `ggtags-mode`
   * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references).
@@ -25,12 +26,18 @@ Running `vhdl-ext-jump-to-parent-entity` (<kbd>C-M-.</kbd>) will run
 `vhdl-ext-jump-to-parent-entity-engine`, and will try to find
 instantiations of current file entity definition on current project.
 
-To install `ag` and `ripgrep`:
+To install `ag`:
 * For Ubuntu/Debian:
 ```shell
-sudo apt-get install silversearcher-ag ripgrep
+sudo apt-get install silversearcher-ag
 ```
-* Manually
-  * [`ag`](https://github.com/ggreer/the_silver_searcher)
-  * [`ripgrep`](https://github.com/BurntSushi/ripgrep)
+* [Manually](https://github.com/ggreer/the_silver_searcher)
 
+For `ripgrep` you need to install a version that supports PCRE2:
+* For [Ubuntu/Debian](https://github.com/BurntSushi/ripgrep#installation) the one available via `apt-get` on default PPAs might not have PCRE2 enabled.
+Therefore the command below is recommended:
+```shell
+$ curl -LO https://github.com/BurntSushi/ripgrep/releases/download/13.0.0/ripgrep_13.0.0_amd64.deb
+$ sudo dpkg -i ripgrep_13.0.0_amd64.deb
+```
+* [Manually](https://github.com/BurntSushi/ripgrep)

@@ -6,47 +6,31 @@ First make sure that `hierarchy` has been included in `vhdl-ext-feature-list` be
 (`builtin`, `tree-sitter` and `ghdl`) and two different frontends to display it
 (`hierarchy.el` and `outshine`).
 
-By default the `builtin` backend with the `hierarchy.el` frontend will be chosen.
+By default the `tree-sitter` backend will be chosen if available. Otherwise it will fall back on the `builtin` backend.
+The `hierarchy.el` frontend will be always the default.
 
 Example usage:
 
-- First setup the variable `vhdl-project-alist`:
+- First setup the variable `vhdl-ext-project-alist`:
   ``` elisp
-  (setq vhdl-project-alist
-        `((;; Name
-           "axi_if_converter"
-           ;; Title
-           "AXI Interface Converter"
-           ;; Default directory
-           "/home/gonz/Repos/larumbe/axi_if_converter/"
-           ;; Sources
-           ;; INFO: If using GHDL backend set them in order!
-           ("library/" ; Unisims
-            "src/top/rtl/global_pkg.vhd"
-            "src/misc/clk_div.vhd"
-            "src/misc/clk_sync.vhd"
-            "src/pattern_counter/rtl/pattern_counter.vhd"
-            "src/input_buffer/rtl/input_buffer_pkg.vhd"
-            "src/input_buffer/rtl/input_buffer.vhd"
-            "src/core_fsm/rtl/core_fsm.vhd"
-            "src/axi_lite_regs/rtl/axi_lite_regs.vhd"
-            "src/axi_lite_master/rtl/axi_lite_master.vhd"
-            "src/core_conv/rtl/core_converter.vhd"
-            "src/top/rtl/axi_if_converter.vhd")
-           ;; Exclude regexp
-           ""
-           ;; Compile options
-           nil
-           ;; Compile directory
-           "./"
-           ;; Library name
-           "xil_defaultlib"
-           ;; Library directory
-           "library/xil_defaultlib/"
-           ;; Makefile name
-           ""
-           ;; Description
-           "")))
+  (setq vhdl-ext-project-alist
+        ("axi_if_converter"
+         :root "/home/gonz/Repos/larumbe/axi_if_converter"
+         :files ("src/top/rtl/global_pkg.vhd"
+                 "src/misc/clk_div.vhd"
+                 "src/misc/clk_sync.vhd"
+                 "src/pattern_counter/rtl/pattern_counter.vhd"
+                 "src/input_buffer/rtl/input_buffer_pkg.vhd"
+                 "src/input_buffer/rtl/input_buffer.vhd"
+                 "src/core_fsm/rtl/core_fsm.vhd"
+                 "src/axi_lite_regs/rtl/axi_lite_regs.vhd"
+                 "src/axi_lite_master/rtl/axi_lite_master.vhd"
+                 "src/core_conv/rtl/core_converter.vhd"
+                 "src/top/rtl/axi_if_converter.vhd")
+         ;; The ones below are used for GHDL-related features
+         :worklib "xil_defaultlib"                    ; Defaults to `work' if not set
+         :workdir "library/xil_defaultlib"            ; Output compilation directory for worklib
+         :lib-search-path ("/opt/ghdl_Xilinx_lib/"))) ; Extra directories to look for compiled libraries
   ```
 
 - Second, analyze the hierarchy of your project visiting top file entity buffer and running one of these two commands:
@@ -62,15 +46,14 @@ Example usage:
 
 ## Builtin
 Uses internal Emacs Lisp VHDL parser to generate a database of current project entities to extract the hierarchy.
-This is the default backend unless `ghdl` binary is in the $PATH.
 
-To configure it explicitly:
+To configure it:
 
 ``` elisp
 (setq vhdl-ext-hierarchy-backend 'builtin)
 ```
 
-It is also needed to set the variable `vhdl-project-alist` for file
+It is also needed to set the variable `vhdl-ext-project-alist` for file
 parsing and analyze project entities through one of these methods:
 
    * `M-x vhdl-ext-hierarchy-parse RET`
@@ -87,7 +70,7 @@ A hierarchy database will be created and cached so that it is kept for future se
 
 
 ## Tree-sitter
-Uses Tree-sitter parser to generate a database of current project in `vhdl-project-alist` to extract the hierarchy.
+Uses Tree-sitter parser to generate a database of current project in `vhdl-ext-project-alist` to extract the hierarchy.
 
 - Pros:
   - Much faster than `builtin`
@@ -139,10 +122,10 @@ To configure it explicitly:
 (setq vhdl-ext-hierarchy-backend 'ghdl)
 ```
 
-GHDL backend requires the sources in the alist `vhdl-project-alist` to be
+GHDL backend requires the sources in the alist `vhdl-ext-project-alist` to be
 in order, as they are passed as command line arguments to the GHDL process.
 
-`vhdl-ext` will automatically detect which project of `vhdl-project-alist`
+`vhdl-ext` will automatically detect which project of `vhdl-ext-project-alist`
 your current buffer belongs to and will extract the hierarchy for the
 buffer entity. If there are any compilation errors these will be shown in the buffer
 `*ghdl-hier-errors*`.

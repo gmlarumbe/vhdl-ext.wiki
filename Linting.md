@@ -22,12 +22,12 @@ entities through some of these variables. For example:
 (setq vhdl-ext-flycheck-ghdl-include-path '("/opt/ghdl_Xilinx_lib"))
 ```
 
-By default GHDL will also look for entities in the list
-of current open VHDL files and directories. To disable this
+GHDL can also look for entities in the list
+of current open VHDL files and directories. To enable this
 functionality:
 
 ``` elisp
-(setq vhdl-ext-flycheck-use-open-buffers nil)
+(setq vhdl-ext-flycheck-use-open-buffers t)
 ```
 
 Finally, you can add extra arguments to the VHDL linting command

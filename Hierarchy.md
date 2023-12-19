@@ -54,7 +54,7 @@ To configure it:
 ```
 
 It is also needed to set the variable `vhdl-ext-project-alist` for file
-parsing and analyze project entities through one of these methods:
+parsing and analyze project entities through one of these commands:
 
    * `M-x vhdl-ext-hierarchy-parse RET`
    * `M-x vhdl-ext-hierarchy-parse-async RET`

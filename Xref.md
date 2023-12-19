@@ -27,7 +27,7 @@ Set the variable `vhdl-ext-project-alist`:
          :lib-search-path ("/opt/ghdl_Xilinx_lib/"))) ; Extra directories to look for compiled libraries
   ```
 
-Next visit one of the project files and gather tags through one of these methods:
+Next visit one of the project files and gather tags through one of these commands:
 
    * `M-x vhdl-ext-tags-get RET`
    * `M-x vhdl-ext-tags-get-async RET`

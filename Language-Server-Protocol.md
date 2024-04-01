@@ -12,10 +12,13 @@
   ```
 * Configure `vhdl-ext` to connect to that server:
   * Interactively:
+    * For `lsp-bridge`: <kbd>M-x</kbd> `vhdl-ext-lsp-bridge-set-server`<kbd>RET</kbd> `ve-rust-hdl`
     * For `lsp-mode`: <kbd>M-x</kbd> `vhdl-ext-lsp-set-server`<kbd>RET</kbd> `ve-rust-hdl`
     * For `eglot`: <kbd>M-x</kbd> `vhdl-ext-eglot-set-server`<kbd>RET</kbd> `ve-rust-hdl`
   * Programatically:
     ```elisp
+    ;; For `lsp-bridge:
+    (vhdl-ext-lsp-bridge-set-server 've-rust-hdl)
     ;; For `lsp-mode':
     (vhdl-ext-lsp-set-server 've-rust-hdl)
     ;; For `eglot':

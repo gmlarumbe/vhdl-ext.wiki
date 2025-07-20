@@ -4,7 +4,7 @@ First make sure that `hierarchy` has been included in `vhdl-ext-feature-list` be
 
 `vhdl-ext` supports three different backends to extract the hierarchy
 (`builtin`, `tree-sitter` and `ghdl`) and two different frontends to display it
-(`hierarchy.el` and `outshine`).
+(`hierarchy.el` and `outline`).
 
 By default the `tree-sitter` backend will be chosen if available. Otherwise it will fall back on the `builtin` backend.
 The `hierarchy.el` frontend will be always the default.
@@ -161,29 +161,29 @@ The [hierarchy](https://github.com/DamienCassou/hierarchy) package is integrated
    * <kbd>C-o</kbd> `vhdl-ext-hierarchy-twidget-nav-open-other-window`
    * <kbd>C-j</kbd> `vhdl-ext-hierarchy-twidget-nav-open`
 
-## Outshine
-The [outshine](https://github.com/alphapapa/outshine) package brings the look and feel of Org Mode to other major modes.
+## Outline
+The [outline](https://github.com/alphapapa/outline) package brings the look and feel of Org Mode to other major modes.
 
-`vhdl-ext` provides the major mode `vhdl-ext-hierarchy-outshine-nav-mode` to navigate the hierarchy with the following keybindings:
+`vhdl-ext` provides the major mode `vhdl-ext-hierarchy-outline-nav-mode` to navigate the hierarchy with the following keybindings:
 
 * Hide/Show
   * <kbd>a</kbd>       `outline-show-all`
   * <kbd>i</kbd>       `outline-show-children`
   * <kbd>h</kbd>       `outline-show-children`
-  * <kbd>l</kbd>       `vhdl-ext-hierarchy-outshine-nav-hide-sublevels`
+  * <kbd>l</kbd>       `outline-nav-hide-sublevels`
   * <kbd>I</kbd>       `outline-show-branches`
   * <kbd>;</kbd>       `outline-hide-other`
 * Movement
-  * <kbd>u</kbd>       `vhdl-ext-hierarchy-outshine-nav-up-heading`
-  * <kbd>C-c C-u</kbd> `vhdl-ext-hierarchy-outshine-nav-up-heading`
-  * <kbd>n</kbd>       `vhdl-ext-hierarchy-outshine-nav-next-visible-heading`
-  * <kbd>j</kbd>       `vhdl-ext-hierarchy-outshine-nav-next-visible-heading`
-  * <kbd>p</kbd>       `vhdl-ext-hierarchy-outshine-nav-previous-visible-heading`
-  * <kbd>k</kbd>       `vhdl-ext-hierarchy-outshine-nav-previous-visible-heading`
-  * <kbd>C-c C-n</kbd> `vhdl-ext-hierarchy-outshine-nav-forward-same-level`
-  * <kbd>C-c C-p</kbd> `vhdl-ext-hierarchy-outshine-nav-backward-same-level`
+  * <kbd>u</kbd>       `outline-nav-up-heading`
+  * <kbd>C-c C-u</kbd> `outline-nav-up-heading`
+  * <kbd>n</kbd>       `outline-nav-next-visible-heading`
+  * <kbd>j</kbd>       `outline-nav-next-visible-heading`
+  * <kbd>p</kbd>       `outline-nav-previous-visible-heading`
+  * <kbd>k</kbd>       `outline-nav-previous-visible-heading`
+  * <kbd>C-c C-n</kbd> `outline-nav-forward-same-level`
+  * <kbd>C-c C-p</kbd> `outline-nav-backward-same-level`
 * Jump
-  * <kbd>o</kbd>       `vhdl-ext-hierarchy-outshine-jump-to-file-other-window`
-  * <kbd>C-o</kbd>     `vhdl-ext-hierarchy-outshine-jump-to-file-other-window`
-  * <kbd>RET</kbd>     `vhdl-ext-hierarchy-outshine-jump-to-file`
-  * <kbd>C-j</kbd>     `vhdl-ext-hierarchy-outshine-jump-to-file`
+  * <kbd>o</kbd>       `vhdl-ext-hierarchy-outline-jump-to-file-other-window`
+  * <kbd>C-o</kbd>     `vhdl-ext-hierarchy-outline-jump-to-file-other-window`
+  * <kbd>RET</kbd>     `vhdl-ext-hierarchy-outline-jump-to-file`
+  * <kbd>C-j</kbd>     `vhdl-ext-hierarchy-outline-jump-to-file`

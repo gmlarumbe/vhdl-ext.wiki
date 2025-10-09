@@ -9,7 +9,7 @@ If point is inside an entity instantiation, it is possible to navigate to its de
   * <kbd>C-c M-?</kbd> `vhdl-ext-jump-to-entity-at-point-ref`
 
 This functionality requires setting up a backend for `xref` and add it to `xref-backend-functions`. This can be done in three ways:
-* Configuring builtin `xref` backend (see [link](https://github.com/gmlarumbe/vhdl-ext/wiki/Xref))
+* Configuring builtin/tree-sitter `xref` backend (see [link](https://github.com/gmlarumbe/vhdl-ext/wiki/Xref))
 * Configuring LSP (see [link](https://github.com/gmlarumbe/vhdl-ext/wiki/Language-Server-Protocol))
 * Configuring global and `ggtags-mode`
   * Requires installation of `global`, `ctags` (for definitions) and `python`/`pygments` (for references).

@@ -1,17 +1,3 @@
-## Binaries ##
-
-`vhdl-ext` makes use of several binaries as backend engines to support IDE-like functionality.
-
-List of required binaries:
-- Definitions and references navigation: `global`, `gtags`, `universal-ctags`, `python`, `pygments`
-- Jump to parent entity: `ag`, `ripgrep`
-- Linting: `ghdl`, `vhdl_lang`, `vhdl-tool`
-- LSP: `vhdl_ls`, `ghdl-ls`, `vhdl-tool`, `hdl_checker`
-
-For information on how to install/configure some of these binaries refer to the corresponding feature wiki page.
-
-You can also check Bash script `test-hdl/vhdl/scripts/setup-env.sh` used in ERT regressions.
-
 ## vhdl-ts-mode ##
 
 Installing `vhdl-ext` through `package.el` or `straight` will
@@ -24,6 +10,19 @@ to use tree-sitter as a backend for some `vhdl-ext` features.
   * [Tree-sitter](https://github.com/gmlarumbe/vhdl-ts-mode#requirements)
   * [VHDL grammar](https://github.com/gmlarumbe/vhdl-ts-mode#tree-sitter-grammar)
 
+## Binaries ##
+
+`vhdl-ext` makes use of several binaries as backend engines to support IDE-like functionality.
+
+List of required binaries:
+- Definitions and references navigation: `global`, `gtags`, `universal-ctags`, `python`, `pygments`
+- Jump to parent entity: `ag`, `ripgrep`
+- Linting: `ghdl`, `vhdl_lang`, `vhdl-tool`
+- LSP: `vhdl_ls`, `ghdl-ls`, `vhdl-tool`, `hdl_checker`
+
+For information on how to install/configure some of these binaries refer to the corresponding feature wiki page.
+
+You can also check Bash script `test/test-hdl/scripts/vhdl/setup-env.sh` used in ERT regressions.
 
 ## Packages ##
 

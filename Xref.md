@@ -43,9 +43,7 @@ Pros:
   - No need for external applications (only tree-sitter)
 
 Cons:
-  - Might be less accurate than LSP or `ggtags`
-
-If you need something readily available and more reliable consider alternatives from next section.
+  - Might be less accurate than LSP
 
 
 # Alternatives

@@ -4,7 +4,7 @@ might not be suitable for different themes.
 
 The default values for these faces can be customized with very little configuration.
 
-# Configuration
+# `vhdl-mode`
 
 First make sure that `font-lock` has been included in `vhdl-ext-feature-list` before running `vhdl-ext-mode-setup`.
 
@@ -30,7 +30,7 @@ There are two methods to configure faces:
     (set-face-attribute 'vhdl-ext-font-lock-translate-off-face nil :background "gray20" :slant 'italic)
     ```
 
-# vhdl-ts-mode
+# `vhdl-ts-mode`
 Syntax highlighting of `vhdl-ts-mode` is independent of the `vhdl-ext` font lock configuration.
 
 To set it up there are also two methods:
